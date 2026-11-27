@@ -133,5 +133,8 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 MEDIA_URL = '/media/'
 
-# OpenAI API Key
-OPENAI_API_KEY = config('OPENAI_API_KEY')
+# Claude (Anthropic): gera a descrição dos carros
+# Sem a chave, o carro é cadastrado normalmente, só que sem descrição
+ANTHROPIC_API_KEY = config('ANTHROPIC_API_KEY', default='')
+# Modelo usado (pode ser trocado no .env)
+ANTHROPIC_MODEL = config('ANTHROPIC_MODEL', default='claude-opus-5-5')
